@@ -13,14 +13,14 @@
     <Platform Name="Win64-arm64ec" />
   </Configurations>
   <Folder Name="/Engine/">
-    <Project Path="Intermediate/ProjectFiles/UE5.vcxproj" Id="f84284fa-8715-3a37-b8fa-099203b30455">
+    <Project Path="Intermediate/ProjectFiles/UE5.vcxproj" Id="51c39cb2-b685-395c-ab6c-baafafea2276">
       <BuildType Project="BuiltWithUnrealBuildTool" />
       <Platform Project="Win64" />
       <Build Project="false" />
     </Project>
   </Folder>
   <Folder Name="/Games/">
-    <Project Path="Intermediate/ProjectFiles/ShadowBound.vcxproj" Id="e5ced1c4-7b6e-3ce9-b53f-d35f9f7654be">
+    <Project Path="Intermediate/ProjectFiles/ShadowBound.vcxproj" Id="3b4ca821-fd3c-3975-8928-a7b729dd579d">
       <BuildType Solution="DebugGame Editor|Android" Project="Invalid" />
       <BuildType Solution="DebugGame Editor|Android-arm64" Project="Invalid" />
       <BuildType Solution="DebugGame Editor|Android-x64" Project="Invalid" />

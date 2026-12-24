@@ -8,7 +8,7 @@ public class ShadowBoundTarget : TargetRules
 	public ShadowBoundTarget(TargetInfo Target) : base(Target)
 	{
 		Type = TargetType.Game;
-		DefaultBuildSettings = BuildSettingsVersion.V5;
+		DefaultBuildSettings = BuildSettingsVersion.V8;
 
 		ExtraModuleNames.AddRange( new string[] { "ShadowBound" } );
 	}
