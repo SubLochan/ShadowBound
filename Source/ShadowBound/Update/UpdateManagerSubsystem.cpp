@@ -320,7 +320,20 @@ void UUpdateManagerSubsystem::CheckForUpdates(bool bManual)
 	{
 		if (bManual)
 		{
-			SetError(FText::FromString(TEXT("Update server URL is not configured yet. Set ManifestUrl under [ShadowBound.Update] in DefaultGame.ini.")));
+			bIsSimulated = false;
+			LastError = FText::GetEmpty();
+			LatestManifest = FUpdateManifestInfo();
+			CurrentProgress = FUpdateProgress();
+			CurrentProgress.StatusText = FText::FromString(TEXT("You have the Latest Version"));
+			UE_LOG(LogShadowBoundUpdate, Log, TEXT("ManifestUrl is empty; reporting game is up to date (%s)."), *CurrentVersion);
+			if (CurrentState == EUpdateState::UpToDate)
+			{
+				OnUpdateStateChanged.Broadcast(CurrentState);
+			}
+			else
+			{
+				SetState(EUpdateState::UpToDate);
+			}
 		}
 		else if (bEnableVerboseLogging)
 		{
@@ -457,8 +470,18 @@ void UUpdateManagerSubsystem::HandleManifestResponse(
 	{
 		LatestManifest = Parsed;
 		bDismissedForSession = false;
+		LastError = FText::GetEmpty();
+		CurrentProgress = FUpdateProgress();
+		CurrentProgress.StatusText = FText::FromString(TEXT("You have the Latest Version"));
 		UE_LOG(LogShadowBoundUpdate, Log, TEXT("Game is up to date (%s)."), *EffectiveVersion);
-		SetState(EUpdateState::UpToDate);
+		if (CurrentState == EUpdateState::UpToDate)
+		{
+			OnUpdateStateChanged.Broadcast(CurrentState);
+		}
+		else
+		{
+			SetState(EUpdateState::UpToDate);
+		}
 	}
 }
 
